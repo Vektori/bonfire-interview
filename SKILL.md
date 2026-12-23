@@ -67,12 +67,12 @@ If the answers suggest that the thing will not be needed or used, say so once, p
 The user reads it from start to finish, and so does a session that knows nothing else. Keep it to about a page of plain text in the user's language, plus the diagram. It covers:
 
 - the problem and who it is for
+- always a Mermaid diagram of how it works: the main parts, and what happens between them when it is used. It is there to give the vision at a glance, before the details, so keep it near the top and simple enough to take in quickly. Put labels in double quotes so that punctuation does not break the drawing.
 - what the first version includes, and what it does not
 - the decisions, each with its reason
 - how to check that it is done, as things that can be run or observed
 - limits, and things that must not be touched
 - what was assumed without asking, and the known risks
-- always a Mermaid diagram of how it works: the main parts, and what happens between them when it is used. Put labels in double quotes so that punctuation does not break the drawing.
 
 Comparisons from the interview do not belong in it.
 

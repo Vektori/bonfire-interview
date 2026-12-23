@@ -37,12 +37,13 @@ Download [SKILL.md](SKILL.md), open [your skills](https://claude.ai/customize/sk
 
 The agent can also start the interview on its own when you describe a new project or a larger feature that is still vague. You can always decline.
 
-## Why it asks the way it does
+## Why it works this way
 
 - **Interview first, build in a new session.** This is the workflow the [Claude Code docs](https://code.claude.com/docs/en/best-practices) suggest when you don't know exactly what you want yet.
 - **Specific questions and a closing summary.** In a [study of 28 student teams](https://par.nsf.gov/servlets/purl/10105611) interviewing a customer, 21 asked vague questions and 19 ended without summarizing what they had heard.
 - **Few questions that matter.** In [one experiment](https://arxiv.org/abs/2604.14624) with coding tasks and simulated users, a model that asked 3 questions on average did as well as one that asked 5. The skill asks only when your answer would change the spec.
 - **Comparisons are not requirements.** When you explain something by comparing it to something else, it asks which part matters. Otherwise an agent can end up building the comparison instead of the thing.
+- **A diagram in every spec.** The Mermaid diagram is there because it gives you the vision quickly: you see the whole project at a glance before you read the details.
 
 This is a first version. If a question felt pointless, leading or missing, please open an issue.
 
