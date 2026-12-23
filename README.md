@@ -47,3 +47,7 @@ The agent can also start the interview on its own when you describe a new projec
 This is a first version. If a question felt pointless, leading or missing, please open an issue.
 
 Not affiliated with Anthropic or OpenAI.
+
+## License
+
+[MIT](LICENSE)

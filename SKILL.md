@@ -1,6 +1,7 @@
 ---
 name: bonfire-interview
 description: Interviews the user about something new they want to build, round by round, until the idea is clear, then writes a spec file that a fresh session can build from. Use when the user asks to be interviewed, wants help thinking an idea through, or wants a spec. Also use it unprompted when they describe a new project or a sizeable new feature that is still vague about who it is for, how it will be used or what is out of scope. Works in any language. Not for bug fixes, small well-defined changes, or work that already has a spec. Never use it in unattended or automated runs, because it needs a person to answer.
+license: MIT
 ---
 
 # Bonfire interview
