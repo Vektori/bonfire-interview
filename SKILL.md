@@ -28,10 +28,12 @@ Every question goes into the app's question dialog, the pop-up where the user pi
 
 - Put a few related questions in one dialog, and let the user pick several choices when more than one can be true.
 - Write each question so that it makes sense alone, because the dialog can cover the text above it.
-- A dialog that closes without an answer has not been answered. Do not decide for the user: stop there, and ask again when they are back.
+- A question without an answer is still open, so do not decide it for the user. If the dialog closes unanswered, stop there and ask again when they are back.
 - When the answer is a story only the user can tell, ask for it all the same. Let the choices name broad kinds of situation, and say in the question that they can tell the rest in their own words.
 
-If the app has no such tool, say so once and tell the user how to get it, if you know: in Codex, the dialog needs Plan mode. If they would rather continue without it, number the questions in the chat.
+In Codex, `request_user_input` needs Plan mode. In the default mode, tell the user once that the dialogs open on their own when the interview is started with `/plan`, and use `request_user_input_async` meanwhile. Keep your turn open while you wait, because its dialog disappears when the turn ends.
+
+In an app that has no such tool at all, say so once and number the questions in the chat.
 
 ## Asking
 

@@ -29,7 +29,9 @@ Type `/bonfire-interview` followed by your idea.
 git clone https://github.com/Vektori/bonfire-interview ~/.agents/skills/bonfire-interview
 ```
 
-Type `/plan $bonfire-interview` followed by your idea. Codex shows question dialogs only in Plan mode. When a question is waiting, press Shift+← to open it. After the interview, switch back to the default mode so that Codex can save the spec.
+Type `/plan $bonfire-interview` followed by your idea. In Plan mode the question dialogs open on their own. After the interview, switch back to the default mode so that Codex can save the spec.
+
+It also works without `/plan`, but then the questions wait in a queue and you open them with Shift+←.
 
 ### Claude app
 
