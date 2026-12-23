@@ -7,7 +7,7 @@ An agent skill that interviews you about something new you want to build, then w
 1. You describe the idea freely, in your own words.
 2. It asks whether you want a short or a long interview.
 3. It reads the project and looks up outside facts, so that it only asks what you alone know.
-4. It asks in rounds, and each round follows from your last answers.
+4. It asks in rounds, and each round follows from your last answers. The questions open in the app's question dialog, where you pick a choice or write your own answer.
 5. It plays back what it understood, and you correct it.
 6. It writes the spec, always with a Mermaid diagram, and gives you a prompt for starting the build in a new session.
 
@@ -29,11 +29,13 @@ Type `/bonfire-interview` followed by your idea.
 git clone https://github.com/Vektori/bonfire-interview ~/.agents/skills/bonfire-interview
 ```
 
-Type `$bonfire-interview` followed by your idea.
+Type `/plan $bonfire-interview` followed by your idea. Codex shows question dialogs only in Plan mode. When a question is waiting, press Shift+← to open it. After the interview, switch back to the default mode so that Codex can save the spec.
 
 ### Claude app
 
 Download [SKILL.md](SKILL.md), open [your skills](https://claude.ai/customize/skills/yours), and choose **Add**, then **Upload skill**.
+
+In an app that has no question dialog, the questions come as text in the chat.
 
 The agent can also start the interview on its own when you describe a new project or a larger feature that is still vague. You can always decline.
 

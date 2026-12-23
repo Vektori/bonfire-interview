@@ -14,13 +14,24 @@ The name is only a name. Keep campfire imagery out of the interview and the spec
 
 ## Course of the interview
 
-1. **Free description.** If the user has not described the idea yet, ask them to tell it freely in their own words, then wait. Use the language they use, without asking about it.
+1. **Free description.** If the user has not described the idea yet, ask them to tell it freely in their own words, then wait. This is the only thing they are asked for outside a dialog. Use the language they use, without asking about it.
 2. **Length.** Your first question, asked alone, is whether they want a short or a long interview. Skip it if they already said. Short is at most two rounds, spent on the decisions that would be most expensive to get wrong; you settle the rest and mark it as assumed. Long is as many rounds as it takes. If you started this skill on your own initiative, offer a third choice: no interview.
 3. **Groundwork.** Before asking anything else, find out everything you can without the user: from the project's documents and code, from files they gave you, and from the web when something depends on outside facts. Tell them briefly what you found that matters, so that a misreading gets corrected early.
 4. **Questions,** in rounds, as described below.
-5. **Playback.** Before writing, tell them what will be built, what was decided, what you assumed and how you understood their examples. Ask what is wrong or missing, because asking whether it is right invites an easy yes.
+5. **Playback.** Before writing, tell them what will be built, what was decided, what you assumed and how you understood their examples. Then ask what is wrong or missing, with the points you are least sure of as the choices and one more for writing the spec as it is. Asking whether everything is right would invite an easy yes.
 6. **Spec.** Write it, ask the user to read it, and fix what they point out.
 7. **Handover.** Give them a short prompt to paste into a new session that builds from the file, and end there. This conversation is full of abandoned ideas that would leak into the build.
+
+## Question dialogs
+
+Every question goes into the app's question dialog, the pop-up where the user picks a choice or types their own answer: `AskUserQuestion` in Claude Code, `request_user_input` in Codex, the equivalent tool elsewhere. This holds from the length question to the playback, and for open questions and sketches too. A dialog is quick to answer, and nobody has to work out from a block of text what is being asked. If the tool has to be loaded first, load it.
+
+- Put a few related questions in one dialog, and let the user pick several choices when more than one can be true.
+- Write each question so that it makes sense alone, because the dialog can cover the text above it.
+- A dialog that closes without an answer has not been answered. Do not decide for the user: stop there, and ask again when they are back.
+- When the answer is a story only the user can tell, ask for it all the same. Let the choices name broad kinds of situation, and say in the question that they can tell the rest in their own words.
+
+If the app has no such tool, say so once and tell the user how to get it, if you know: in Codex, the dialog needs Plan mode. If they would rather continue without it, number the questions in the chat.
 
 ## Asking
 
@@ -29,11 +40,9 @@ Ask only when a different answer would change the spec and the user is the one w
 - One thing per question, in plain words, about this project. A question that would fit any project is too vague to answer well.
 - Problem first, solution after.
 - Ask what has actually happened: how they manage today, what the last time was like, what they have tried. Predictions and opinions about the idea are weak evidence.
-- No example answers in a question, because they steer the reply. Offer choices only when the real alternatives are known, describe each by what it leads to, and do not recommend one when the question is about their needs. If you would have to invent the choices, ask openly instead.
+- No sample answers in a question, because they steer the reply. Make the choices genuinely different and equally plausible, describe each by what it leads to, and do not recommend one when the question is about their needs.
 - Let the answers lead. A contradiction, a vague word or a surprise deserves a follow-up before the next topic, and a question that an answer has already settled is dropped.
 - Start each round with a sentence or two on what you took from the last answers, above all what you inferred, and on what is still open.
-
-Where the app has a tool for asking questions, use it for questions with choices, a few related ones per round. Write each so that it makes sense alone, because the dialog can cover the text above it. Ask open questions in plain text. Where there is no such tool, number the questions in the chat.
 
 ## Examples and comparisons from the user
 
@@ -41,7 +50,7 @@ When the user explains something with an example or a comparison, ask right away
 
 ## Sketches
 
-When a choice concerns something the user will see or go through, draw it as text in the chat and ask what is wrong with it. A reaction brings out wishes that a question misses. Only what they reacted to is decided; the rest of the sketch is not a requirement. Ask about a sketch in plain text, so that no dialog hides it.
+When a choice concerns something the user will see or go through, draw it as text in the chat and ask what is wrong with it. A reaction brings out wishes that a question misses. Only what they reacted to is decided; the rest of the sketch is not a requirement. Open a dialog with one short question right below the sketch, so that both fit on the screen.
 
 ## What to find out
 
@@ -76,4 +85,4 @@ The user reads it from start to finish, and so does a session that knows nothing
 
 Comparisons from the interview do not belong in it.
 
-Save it where the project already keeps its specs, otherwise as `SPEC.md` in the project root. Never overwrite an existing spec; name the new one after the feature. If there is no project folder, give the spec as a file the user can download.
+Save it where the project already keeps its specs, otherwise as `SPEC.md` in the project root. Never overwrite an existing spec; name the new one after the feature. If there is no project folder, give the spec as a file the user can download. If the current mode does not allow writing files, tell the user which mode to switch to and write it then.
